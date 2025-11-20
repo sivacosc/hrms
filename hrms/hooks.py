@@ -100,6 +100,10 @@ after_migrate = "hrms.setup.update_select_perm_after_install"
 
 setup_wizard_complete = "hrms.subscription_utils.update_erpnext_access"
 
+# Login Hook
+# ----------
+on_login = "hrms.hr.api.checkin_reminder.check_pending_checkout"
+
 # Uninstallation
 # ------------
 
@@ -234,6 +238,7 @@ scheduler_events = {
 		"hrms.hr.doctype.daily_work_summary_group.daily_work_summary_group.send_summary",
 		"hrms.hr.doctype.interview.interview.send_daily_feedback_reminder",
 		"hrms.hr.doctype.job_opening.job_opening.close_expired_job_openings",
+		"hrms.hr.doctype.employee_checkin.employee_checkin.cleanup_old_photos",
 	],
 	"daily_long": [
 		"hrms.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
